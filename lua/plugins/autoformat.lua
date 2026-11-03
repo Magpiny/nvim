@@ -7,16 +7,7 @@ return {
     {
         "stevearc/conform.nvim",
         lazy = false,
-        keys = {
-            {
-                "<leader>f",
-                function()
-                    require("conform").format({ async = true, lsp_format = "fallback" })
-                end,
-                mode = "",
-                desc = "Format buffer",
-            },
-        },
+        -- <leader>f format keymap transferred to lua/core/keymaps.lua
         opts = {
             notify_on_error  = true,
             format_on_save   = function(bufnr)

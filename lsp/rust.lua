@@ -2,10 +2,10 @@
 -- FIX: rust-analyzer settings MUST be nested under the "rust-analyzer" key.
 -- The original flat structure was silently ignored by the server.
 return {
-    cmd       = { "rust-analyzer" },
-    filetypes = { "rust" },
+    cmd          = { "rust-analyzer" },
+    filetypes    = { "rust" },
     root_markers = { "Cargo.toml", ".git" },
-    settings = {
+    settings     = {
         ["rust-analyzer"] = {
             check = {
                 command = "clippy",
@@ -14,10 +14,10 @@ return {
                 buildScripts = { enable = true },
             },
             inlayHints = {
-                bindingModeHints       = { enable = true },
-                chainingHints          = { enable = true },
-                parameterHints         = { enable = true },
-                typeHints              = { enable = true },
+                bindingModeHints = { enable = true },
+                chainingHints    = { enable = true },
+                parameterHints   = { enable = true },
+                typeHints        = { enable = true },
             },
         },
     },
