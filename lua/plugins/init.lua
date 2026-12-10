@@ -4,12 +4,9 @@
 return {
     { "tpope/vim-repeat" },
     { "tpope/vim-fugitive" },
-    { "stevearc/dressing.nvim",    opts = {} },
-    { "folke/which-key.nvim",      opts = {} },
-    { "folke/neoconf.nvim",        cmd  = "Neoconf" },
-    { "preservim/tagbar" },
+    { "preservim/tagbar", cmd = { "TagbarToggle", "TagbarOpen", "TagbarClose" } },
+    { "folke/which-key.nvim", opts = {} },
 
-    -- FIX: folke/neodev.nvim is DEPRECATED (archived). Replaced by lazydev.nvim.
     {
         "folke/lazydev.nvim",
         ft = "lua",
@@ -19,10 +16,6 @@ return {
             },
         },
     },
-
-    -- FIX: removed akinsho/bufferline.nvim — duplicate of barbar.nvim (barbar.lua).
-    -- Two buffer-line plugins active simultaneously causes visual conflicts.
-    -- barbar is fully configured in plugins/barbar.lua; bufferline is dead weight.
 
     {
         "folke/todo-comments.nvim",

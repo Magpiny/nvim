@@ -13,6 +13,9 @@ map("n", "<leader>e", "<CMD>Neotree toggle<CR>", { desc = "Explorer: Toggle" })
 -- ── Tagbar ───────────────────────────────────────────────────────────────────
 map("n", "<F8>", "<cmd>TagbarToggle<CR>", { desc = "Tagbar: Toggle" })
 
+-- ── Database / SQL (Dadbod UI) ───────────────────────────────────────────────
+map("n", "<leader>db", "<cmd>DBUIToggle<CR>", { desc = "SQL: Toggle DBUI" })
+
 -- ── Terminal (Haunt) ─────────────────────────────────────────────────────────
 map("n", "<C-t>", "<cmd>HauntTerm -t magpiny<CR>", { desc = "Terminal: Open haunt" })
 

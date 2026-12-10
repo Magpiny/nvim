@@ -1,43 +1,43 @@
 -- lua/plugins/mason.lua
 return {
-	{
-		"williamboman/mason.nvim",
-		build = ":MasonUpdate",
-		config = function()
-			require("mason").setup({
-				ui = {
-					icons = {
-						package_installed = "✓",
-						package_pending = "➜",
-						package_uninstalled = "✗",
-					},
-				},
-			})
-		end,
-	},
+    {
+        "mason-org/mason.nvim",
+        build = ":MasonUpdate",
+        opts = {
+            ui = {
+                icons = {
+                    package_installed = "✓",
+                    package_pending = "➜",
+                    package_uninstalled = "✗",
+                },
+            },
+        },
+    },
 
-	{
-		"williamboman/mason-lspconfig.nvim",
-		dependencies = { "williamboman/mason.nvim" },
-		config = function()
-			require("mason-lspconfig").setup({
-				ensure_installed = {
-					"vtsls",
-					"html",
-					"lua_ls",
-					"pyright",
-					"clangd",
-					"rust_analyzer",
-					"cssls",
-					"neocmake",
-					"jsonls",
-					"bashls",
-				},
-				-- FIX: automatic_installation is deprecated in mason-lspconfig v2
-				-- New option is automatic_enable; but since we call vim.lsp.enable()
-				-- manually in core/lsp.lua, we leave this false to avoid double-enabling.
-				automatic_enable = false,
-			})
-		end,
-	},
+    {
+        "mason-org/mason-lspconfig.nvim",
+        dependencies = { "mason-org/mason.nvim" },
+        opts = {
+            ensure_installed = {
+                "basedpyright",
+                "bashls",
+                "clangd",
+                "cssls",
+                "djlsp",
+                "emmet_language_server",
+                "eslint",
+                "html",
+                "jsonls",
+                "lua_ls",
+                "neocmake",
+                "ruff",
+                "rust_analyzer",
+                "sqlls",
+                "tailwindcss",
+                "vtsls",
+            },
+            -- Servers are enabled manually in lua/core/lsp.lua
+            automatic_enable = false,
+        },
+    },
 }

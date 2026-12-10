@@ -9,13 +9,9 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- ── Leaders — must be a asaet BEFORE any plugin/keymap loads ─────────────────────
+-- ── Leaders — must be set BEFORE any plugin/keymap loads ──────────────────────
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
--- Fix: ensure avante's compiled .so files are found before other plugins
-local avante_build = vim.fn.stdpath("data") .. "/lazy/avante.nvim/build"
-package.cpath = avante_build .. "/?.so;" .. package.cpath
 
 -- ── Core options ─────────────────────────────────────────────────────────────
 require("core.options")
@@ -47,6 +43,7 @@ vim.opt.rtp:prepend(lazypath)
 -- ── Plugins — Lazy scans every file under lua/plugins/ ───────────────────────
 require("lazy").setup("plugins", {
     change_detection = { notify = false },
+    rocks = { enabled = false },
 })
 
 -- ── LSP ──────────────────────────────────────────────────────────────────────
@@ -54,10 +51,6 @@ require("core.lsp")
 
 -- ── Keymaps ──────────────────────────────────────────────────────────────────
 require("core.keymaps")
-
--- Enable lsp
-vim.lsp.enable({ "bashls", "ruff", "basedpyright", "cmake", "cssls", "html", "lua", "cpp", "rust", "typescript", "djlsp",
-    "awk_ls" })
 
 -- ── Colorscheme — loaded last so plugins have set up highlight groups ─────────
 vim.cmd.colorscheme("kanagawa-dragon")

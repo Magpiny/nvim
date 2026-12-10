@@ -1,20 +1,11 @@
 return {
-    -- NOTE: Yes, you can install new plugins here!
     "mfussenegger/nvim-dap",
-    -- NOTE: And you can specify dependencies as well
+    lazy = true,
     dependencies = {
-        -- Creates a beautiful debugger UI
         "rcarriga/nvim-dap-ui",
-
-        -- Required dependency for nvim-dap-ui
         "nvim-neotest/nvim-nio",
-
-        -- Installs the debug adapters for you
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
         "jay-babu/mason-nvim-dap.nvim",
-
-        -- Add your own debuggers here
-        -- Add an nvim-language-dap here
     },
     -- Keymaps transferred to lua/core/keymaps.lua
     config = function()
@@ -32,11 +23,7 @@ return {
 
             -- You'll need to check that you have the required things installed
             -- online, please don't ask me how to install them :)
-            ensure_installed = {
-                -- Update this to ensure that you have the debuggers for the langs you want
-                "gdb",
-                "lldb",
-            },
+            ensure_installed = {},
         })
 
         -- Dap UI setup
@@ -77,11 +64,7 @@ return {
         dap.listeners.before.event_terminated["dapui_config"] = dapui.close
         dap.listeners.before.event_exited["dapui_config"] = dapui.close
 
-        -- Configure language adapters
-        -- CPP
-        --
-        --Adapter: cpp
-        local dap = require("dap")
+        -- Configure language adapters (C/C++ via system gdb)
         dap.adapters.gdb = {
             type = "executable",
             command = "gdb",
@@ -125,5 +108,70 @@ return {
             },
         }
         dap.configurations.c = dap.configurations.cpp
+
+        -- Rust via codelldb (installed by Mason)
+        local codelldb = vim.fn.stdpath("data") .. "/mason/bin/codelldb"
+        if vim.fn.executable(codelldb) == 1 then
+            dap.adapters.codelldb = {
+                type = "server",
+                port = "${port}",
+                executable = {
+                    command = codelldb,
+                    args = { "--port", "${port}" },
+                },
+            }
+            dap.configurations.rust = {
+                {
+                    name = "Launch Rust executable",
+                    type = "codelldb",
+                    request = "launch",
+                    program = function()
+                        return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/target/debug/", "file")
+                    end,
+                    cwd = "${workspaceFolder}",
+                    stopOnEntry = false,
+                },
+            }
+        end
+
+        -- Python / Django via debugpy (installed by Mason)
+        local debugpy = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
+        if vim.fn.executable(debugpy) == 1 then
+            dap.adapters.python = {
+                type = "executable",
+                command = debugpy,
+                args = { "-m", "debugpy.adapter" },
+            }
+            dap.configurations.python = {
+                {
+                    type = "python",
+                    request = "launch",
+                    name = "Launch file",
+                    program = "${file}",
+                    pythonPath = function()
+                        local venv = vim.env.VIRTUAL_ENV
+                        if venv then
+                            return venv .. "/bin/python"
+                        end
+                        return vim.fn.exepath("python3") or "python3"
+                    end,
+                },
+                {
+                    type = "python",
+                    request = "launch",
+                    name = "Django: runserver",
+                    program = "${workspaceFolder}/manage.py",
+                    args = { "runserver", "--noreload" },
+                    django = true,
+                    pythonPath = function()
+                        local venv = vim.env.VIRTUAL_ENV
+                        if venv then
+                            return venv .. "/bin/python"
+                        end
+                        return vim.fn.exepath("python3") or "python3"
+                    end,
+                },
+            }
+        end
     end,
 }

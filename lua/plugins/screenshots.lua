@@ -2,7 +2,6 @@
 return {
     "mistricky/codesnap.nvim",
     cmd = { "CodeSnap", "CodeSnapSave", "CodeSnapHighlight", "CodeSnapSaveHighlight", "CodeSnapASCII" },
-    -- Keymaps transferred to lua/core/keymaps.lua
     opts = {
         save_path = "~/Pictures/CodeSnippets",
         show_workspace = true,
@@ -45,7 +44,12 @@ return {
 
             local filepath
             if cmd_opts.args and cmd_opts.args ~= "" then
-                filepath = vim.fn.expand(cmd_opts.args)
+                local arg = cmd_opts.args
+                if arg:match("^[/~]") or arg:match("/") then
+                    filepath = vim.fn.expand(arg)
+                else
+                    filepath = dir .. "/" .. arg
+                end
                 if not filepath:match("%.png$") then
                     filepath = filepath .. ".png"
                 end

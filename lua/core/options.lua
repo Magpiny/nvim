@@ -12,6 +12,16 @@ opt.signcolumn     = "yes"         -- always show; prevents layout jitter
 opt.laststatus     = 3             -- single global statusline (0.8+)
 opt.showmode       = false         -- lualine shows the mode already
 opt.winborder      = "rounded"     -- rounded borders on floating windows (0.11+)
+opt.fillchars      = {
+    eob       = " ",
+    horiz     = "─",
+    horizup   = "┴",
+    horizdown = "┬",
+    vert      = "│",
+    vertleft  = "┤",
+    vertright = "├",
+    verthoriz = "┼",
+}
 opt.scrolloff      = 10
 opt.list           = true
 opt.listchars      = { tab = "» ", trail = "·", nbsp = "␣" }
