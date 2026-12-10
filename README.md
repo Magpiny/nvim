@@ -54,7 +54,7 @@ A modern, fast **Neovim 0.12+** configuration built around native `vim.lsp.confi
 ## Setup
 
 ```bash
-git clone <your-repo-url> ~/.config/nvim
+git clone https://github.com/Magpiny/nvim.git ~/.config/nvim
 nvim
 ```
 
